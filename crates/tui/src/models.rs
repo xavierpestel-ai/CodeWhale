@@ -384,6 +384,14 @@ fn known_context_window_for_model(model_lower: &str) -> Option<u32> {
         "grok-composer-2.5-fast" => Some(200_000),
         "grok-4.20-0309-reasoning" | "grok-4.20-0309-non-reasoning" => Some(2_000_000),
         "muse-spark-1.1" | "muse-spark-1.2" | "muse-spark-1.2-contributor" => Some(1_000_000),
+        // Mistral Codestral: 256K context per docs.mistral.ai model card.
+        "codestral-latest" | "codestral" | "codestral-2405" => Some(262_144),
+        // Mistral hosted text/multimodal models: 128K context per docs.mistral.ai.
+        "mistral-medium-3.5-26-04"
+        | "mistral-small-4-0-26-03"
+        | "mistral-large-latest"
+        | "mistral-nemo-2407"
+        | "pixtral-large-2411" => Some(128_000),
         _ => None,
     }
 }

@@ -1168,6 +1168,51 @@ impl Default for ModelRegistry {
                 supports_tools: true,
                 supports_reasoning: false,
             },
+            ModelInfo {
+                id: "codestral-latest".to_string(),
+                provider: ProviderKind::Mistral,
+                aliases: vec!["codestral".to_string(), "mistral-codestral".to_string()],
+                supports_tools: true,
+                supports_reasoning: false,
+            },
+            ModelInfo {
+                id: "mistral-medium-3.5-26-04".to_string(),
+                provider: ProviderKind::Mistral,
+                aliases: vec![
+                    "mistral-medium".to_string(),
+                    "mistral-medium-3.5".to_string(),
+                ],
+                supports_tools: true,
+                supports_reasoning: false,
+            },
+            ModelInfo {
+                id: "mistral-small-4-0-26-03".to_string(),
+                provider: ProviderKind::Mistral,
+                aliases: vec!["mistral-small".to_string(), "mistral-small-4".to_string()],
+                supports_tools: true,
+                supports_reasoning: false,
+            },
+            ModelInfo {
+                id: "mistral-large-latest".to_string(),
+                provider: ProviderKind::Mistral,
+                aliases: vec!["mistral-large".to_string()],
+                supports_tools: true,
+                supports_reasoning: false,
+            },
+            ModelInfo {
+                id: "mistral-nemo-2407".to_string(),
+                provider: ProviderKind::Mistral,
+                aliases: vec!["mistral-nemo".to_string()],
+                supports_tools: true,
+                supports_reasoning: false,
+            },
+            ModelInfo {
+                id: "pixtral-large-2411".to_string(),
+                provider: ProviderKind::Mistral,
+                aliases: vec!["pixtral".to_string(), "pixtral-large".to_string()],
+                supports_tools: true,
+                supports_reasoning: false,
+            },
         ];
         Self::new(models)
     }

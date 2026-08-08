@@ -5,6 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Mistral AI (la Plateforme) is now a first-class OpenAI-compatible provider
+  route. Select it with `provider = "mistral"`, `CODEWHALE_PROVIDER=mistral`,
+  or `codewhale --provider mistral`. Aliases `mistral-ai`, `mistralai`, and
+  `la-plateforme` resolve to the same route. Authenticate with
+  `MISTRAL_API_KEY` (get one at <https://console.mistral.ai/api-keys>), or
+  via `[providers.mistral].api_key` / `codewhale auth set --provider mistral`.
+  Endpoint defaults to `https://api.mistral.ai/v1`; model defaults to
+  `codestral-latest`. The static model registry ships `codestral-latest`
+  (256K context), `mistral-medium-3.5-26-04`, `mistral-small-4-0-26-03`,
+  `mistral-large-latest`, `mistral-nemo-2407`, and `pixtral-large-2411`
+  (128K context each). Chat Completions wire dialect only; `reasoning_effort`
+  and `thinking` fields are not sent because Mistral's API does not accept
+  them. FIM (`/v1/fim/completions`) is not wired.
+
 ## [0.9.4] - 2026-08-07
 Codewhale v0.9.4 ships the release-train harness work: the familiar Fleet
 roster/setup face with a clear operator-leader and user/folder scope, a
